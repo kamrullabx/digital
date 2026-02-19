@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App base styles */
+html, body, #root { height: 100%; }
+body { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 35%, #a855f7 70%, #f43f5e 100%); }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md font-medium transition-colors; }
+  .btn-primary { @apply text-white focus:ring-2 focus:ring-brand-300 shadow-md; background-image: linear-gradient(135deg,#2563eb,#a855f7); }
+  .btn-primary:hover { filter: brightness(0.95); }
+  .btn-outline { @apply border border-slate-300 text-slate-700; }
+  .btn-outline:hover { @apply bg-slate-100; }
+  .btn-ghost { @apply text-slate-600; }
+  .btn-ghost:hover { @apply text-brand-700 bg-slate-100; }
+
+  .card { @apply rounded-2xl shadow-card bg-white backdrop-blur border border-slate-200 transition-transform; }
+  .card:hover { @apply -translate-y-1 shadow-glow; }
+  .card-body { @apply p-5; }
+  .badge { @apply inline-block text-xs font-semibold px-2 py-1 rounded-full; }
+  .badge-free { @apply bg-emerald-100 text-emerald-700; }
+  .badge-price { @apply text-xs font-semibold px-2 py-1 rounded-full bg-slate-900 text-white; }
+
+  .input { @apply w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-300; }
+  .label { @apply block text-sm font-medium text-slate-700 mb-1; }
+  .textarea { @apply w-full rounded-md border border-slate-300 px-3 py-2 min-h-[120px] focus:outline-none focus:ring-2 focus:ring-brand-300; }
+
+  .modal-backdrop { @apply fixed inset-0 bg-black/40 backdrop-blur-sm z-40; }
+  .modal { @apply fixed inset-0 flex items-center justify-center p-4 z-50; }
+  .modal-panel { @apply w-full max-w-md rounded-xl bg-white shadow-2xl border border-slate-100; }
+
+  /* Inline popover inside a card */
+  .popover { @apply absolute inset-0 flex items-center justify-center p-2 rounded-xl overflow-hidden; }
+  .popover-backdrop { @apply absolute inset-0 bg-black/40 backdrop-blur-md rounded-xl; }
+  .popover-panel { @apply relative z-10 w-full max-w-[200px] rounded-xl bg-white shadow-2xl border border-slate-100 p-3; }
+
+  /* Simple RTL marquee for testimonials */
+  @keyframes scroll-rtl {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .marquee { @apply relative overflow-hidden; }
+  .marquee-track { @apply flex gap-4 w-max; animation: scroll-rtl 30s linear infinite; }
+
+  /* Notice marquee */
+  .notice-marquee { @apply relative overflow-hidden rounded-full border border-white/30 bg-white/5 px-4 py-2 w-full max-w-md shadow-lg; }
+  .notice-track { @apply flex gap-8 text-sm font-semibold whitespace-nowrap items-center; animation: notice-scroll 8s linear infinite; }
+  .notice-item { @apply drop-shadow text-transparent bg-clip-text; }
+  .notice-item-1 { background-image: linear-gradient(90deg,#f97316,#facc15); }
+  .notice-item-2 { background-image: linear-gradient(90deg,#22d3ee,#38bdf8); }
+  .notice-item-3 { background-image: linear-gradient(90deg,#f472b6,#c084fc); }
+  @keyframes notice-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Fancy gradients & helpers */
+  .gradient-text { @apply bg-clip-text text-transparent; background-image: linear-gradient(90deg, #3b82f6, #a855f7, #f43f5e); }
+  .glass { @apply bg-white/60 backdrop-blur supports-[backdrop-filter]:bg-white/50; }
+  .accent-ring { @apply ring-2 ring-offset-2 ring-offset-white; }
+
+  /* CTA button variant */
+  .btn-cta { @apply text-white font-semibold px-5 py-2 rounded-full shadow-md transition-all duration-200; background-image: linear-gradient(135deg,#22c55e,#16a34a); }
+  .btn-cta:hover { filter: brightness(0.95); transform: translateY(-1px); }
+  .btn-cta:active { background-image: linear-gradient(135deg,#15803d,#14532d); transform: translateY(0); filter: brightness(0.9); }
+}
+
